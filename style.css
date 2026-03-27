@@ -1,0 +1,499 @@
+html  {
+    scroll-behavior: smooth;
+}
+
+/* Genel Ayarlar*/
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    color: #e0e0e0;
+    background-image: url(arkaplan.jpg.jpeg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* Header Ve Navigasyon */
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: linear-gradient(145deg,#232323,#151515);
+    border-bottom: 2px solid #444;
+}
+
+.logo{
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #fff;
+}
+
+.logo span{
+    color: #888;
+}
+
+nav ul{
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav a{
+    text-decoration: none;
+    color: #ccc;
+    transition: 0,3s;
+}
+
+nav a:hover{
+    color: #fff;
+}
+/*Ana Bölüm*/
+.hero{
+    height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.btn{
+    padding: 12px 30px;
+    background-color: #f0f0f0;
+    color: #111;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-top: 20px;
+}
+/* --- Garaj ve Kart Bölümü --- */
+.garage {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.garage h2 {
+    font-size: 36px;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8); /* Yazı arkaplanda kaybolmasın diye gölge */
+}
+
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap; 
+}
+
+.card {
+    background: rgba(20, 20, 20, 0.7); /* Yarı saydam siyah - arkaplanı kapatmaz */
+    border: 1px solid #555;
+    border-radius: 10px;
+    width: 320px;
+    padding: 30px 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    backdrop-filter: blur(8px); /* Arkadaki Honda logosunu kartın arkasında hafif buğulu yapar */
+}
+
+.card:hover {
+    transform: translateY(-10px); /* Üstüne gelince hafifçe havaya kalkar */
+    box-shadow: 0 10px 25px rgba(255, 255, 255, 0.1);
+    border-color: #aaa;
+}
+
+/* --- Dünkü .card-image kısmını sildik, bunları ekliyoruz --- */
+
+.card-image-container {
+    width: 100%;
+    height: 180px; /* Kartın üstündeki resim alanı yüksekliği */
+    overflow: hidden; /* Dışarı taşan kısmı gizle */
+    border-radius: 8px 8px 0 0; /* Sadece üst köşeleri yuvarla */
+    margin-bottom: 15px;
+}
+
+.car-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Fotoğrafı alanı dolduracak şekilde sığdır (en iyi görünüm) */
+    transition: transform 0.3s; /* Hover efekti için */
+}
+
+/* Kartın üstüne gelince fotoğraf hafifçe büyüsün */
+.card:hover .car-photo {
+    transform: scale(1.1);
+}
+
+.card h3 {
+    color: #fff;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.card p {
+    color: #bbb;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.card-btn {
+    padding: 10px 25px;
+    background-color: transparent;
+    color: #fff;
+    border: 1px solid #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.card-btn:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+/* --- Açılır Pencere (Modal) CSS --- */
+.modal {
+    display: none; /* Başlangıçta gizli! JS ile burayı 'block' yapacağız */
+    position: fixed;
+    z-index: 1000; /* Her şeyin en üstünde dursun */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8); /* Arka planı iyice karartır */
+    backdrop-filter: blur(5px); /* Arkadaki araçları ve logoyu buğulu yapar */
+}
+
+.modal-content {
+    background-color: #1a1a1a;
+    margin: 5% auto; /* Ekranın ortasına hizalar */
+    padding: 30px;
+    border: 1px solid #444;
+    border-radius: 10px;
+    width: 50%;
+    color: #fff;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.8);
+    position: relative;
+    border-top: 4px solid #cc0000; /* Honda kırmızısı ince bir şerit */
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.close-btn {
+    color: #888;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-btn:hover {
+    color: #fff;
+}
+
+/* --- Daraltılmış Jilet Gibi Footer CSS --- */
+.site-footer {
+    background-color: #0a0a0a;
+    color: #ddd;
+    padding: 25px 20px 10px; /* Üst ve alt boşlukları yarı yarıya kıstık */
+    border-top: 3px solid #cc0000;
+    margin-top: 40px; /* Arabalarla olan mesafeyi daralttık */
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 15px; /* Sütunlar arası boşluğu azalttık */
+}
+
+.footer-logo h2 {
+    color: #fff;
+    margin: 0 0 5px 0; /* Boşlukları sıfırlayıp daralttık */
+    font-size: 20px; /* Logoyu 26'dan 20'ye küçülttük */
+    letter-spacing: 1px;
+}
+
+.footer-logo span {
+    color: #888;
+}
+
+.footer-logo p {
+    color: #777;
+    font-size: 13px; /* Açıklama yazısını ufaltık */
+    max-width: 250px;
+    line-height: 1.4;
+    margin-top: 5px;
+}
+
+.footer-links h3, .footer-social h3 {
+    color: #fff;
+    margin: 0 0 10px 0; 
+    font-size: 16px; /* Başlıkları ufaltık */
+    border-bottom: 1px solid #333;
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links a, .footer-social a {
+    color: #bbb;
+    text-decoration: none;
+    transition: 0.3s;
+    display: block;
+    margin-bottom: 6px; /* Linkler arası boşlukları iyice kıstık */
+    font-size: 13px; /* Link boyutunu ufaltık */
+}
+
+.footer-links a:hover, .footer-social a:hover {
+    color: #fff;
+    padding-left: 5px; /* Kayma efektini biraz daha kibar yaptık */
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 10px;
+    margin-top: 15px; /* Alt telif yazısının boşluklarını iyice daralttık */
+    border-top: 1px solid #222;
+    font-size: 12px;
+    color: #555;
+}
+
+/* --- 1. MODİFİYE: Type-R Kaydırma Çubuğu ve Yazı Seçimi --- */
+
+/* Sağdaki çirkin gri çubuğun arka planı (Asfalt rengi) */
+::-webkit-scrollbar {
+    width: 12px;
+}
+::-webkit-scrollbar-track {
+    background: #111; 
+}
+
+/* Kaydırdığımız o asıl çubuk (Honda Kırmızısı) */
+::-webkit-scrollbar-thumb {
+    background: #cc0000; 
+    border-radius: 6px;
+}
+
+/* Üstüne fareyle gelince çubuk daha da parlasın */
+::-webkit-scrollbar-thumb:hover {
+    background: #ff0000; 
+}
+
+/* Sitedeki herhangi bir yazıyı fareyle seçince arkası kırmızı, yazısı beyaz olsun */
+::selection {
+    background: #cc0000;
+    color: #fff;
+}
+
+/* --- 2. MODİFİYE: Nitro Butonu --- */
+#nitroBtn {
+    display: none; /* Sayfa en üstteyken gizli durur */
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 99; /* Her şeyin üstünde olsun */
+    font-size: 24px;
+    border: none;
+    outline: none;
+    background-color: #cc0000;
+    color: white;
+    cursor: pointer;
+    padding: 15px;
+    border-radius: 50%; /* Tam yuvarlak yapar */
+    box-shadow: 0 4px 15px rgba(204, 0, 0, 0.6); /* Altına kırmızı neon ışık vurur */
+    transition: 0.3s;
+}
+
+#nitroBtn:hover {
+    background-color: #ff0000;
+    transform: scale(1.15); /* Üstüne gelince hafif büyür */
+}
+
+/* --- Modal İçindeki Fotoğrafın Stili --- */
+.modal-car-photo {
+    width: 100%;
+    max-height: 350px; /* Sabit yükseklik verdik, kutuya sığsın */
+    object-fit: contain; /* Fotoğrafı yamultmadan sığdırır */
+    background-color: #000;
+    border-radius: 8px;
+    margin-bottom: 20px; /* Yazılarla arasına boşluk */
+    border: 2px solid #333; /* Hafif bir çerçeve */
+}
+
+/* --- 1. MODİFİYE: Neon Alt Işıklandırma (Underglow) --- */
+
+.card-container .card:hover {
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.5); 
+    transform: translateY(-10px);
+    transition: all 0,3s ease;
+}
+
+/* --- Garaj Bölümü ve Kartları Yan Yana Hizalama (MODİFİYE) --- */
+.card-container {
+    display: flex;          /* Bu sihirli kod kartları yan yana dizer! */
+    flex-wrap: wrap;        /* Ekran daralırsa kartlar alt satıra kayabilsin (mobil uyum için) */
+    gap: 30px;              /* Kartların arasına jilet gibi 30 piksel boşluk bırakır */
+    justify-content: center; /* Kartları garaj bölümünde ortalar */
+    padding: 30px;          /* Üstten ve alttan biraz boşluk */
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Her bir kartın kendi genişliğini de ayarlayalım ki çok uzamasınlar */
+.card {
+    width: 300px;
+    box-sizing: border-box;
+    flex: 0 1 300px;        /* Kartların genişliği 300px olsun, gerekirse daralabilsinler */
+    /* Assumptions about existing card styling for visibility - but you probably have this: */
+    background-color: #2a2a2a;
+    border-radius: 10px;
+    padding: 20px;
+    color: white;
+    text-align: center;
+    border: 1px solid #444;
+    transition: transform 0.3s;
+}
+
+/* Üstüne gelince kart havaya kalksın (şov) */
+.card:hover {
+    transform: translateY(-10px);
+}
+
+/* === TELEFON EKRANLARI İÇİN MOBİL UYUMLULUK (RESPONSIVE) === */
+@media (max-width: 768px) {
+    /* Menüyü ve Logoyu alt alta alıp ortalar */
+    header {
+        flex-direction: column;
+        padding: 15px;
+        text-align: center;
+    }
+    
+    /* Menü yazılarını sıkışmaktan kurtarır */
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 10px 0 0 0;
+        gap: 10px;
+    }
+    
+    nav ul li {
+        margin: 5px;
+    }
+    
+    nav ul li a {
+        font-size: 15px; /* Telefonda yazılar biraz daha kibar dursun */
+    }
+
+    /* Ana ekrandaki (Hero) yazıları telefona göre küçültür */
+    .hero h1 {
+        font-size: 26px;
+        margin-top: 20px;
+    }
+    
+    .hero p {
+        font-size: 15px;
+    }
+}
+
+/* === YAN MENÜ (SİDEBAR) GÖRÜNÜMÜ === */
+.sidebar {
+    height: 100%;
+    width: 0; /* Başlangıçta genişlik sıfır, yani gizli */
+    position: fixed;
+    z-index: 9999;
+    top: 0;
+    left: 0;
+    background-color: #111;
+    overflow-x: hidden;
+    transition: 0.4s; /* Kayarak açılma efekti */
+    padding-top: 60px;
+    border-right: 2px solid #cc0000;
+}
+
+.sidebar a, .dropdown-btn {
+    padding: 15px 25px;
+    text-decoration: none;
+    font-size: 20px;
+    color: #ddd;
+    display: block;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+.sidebar a:hover, .dropdown-btn:hover {
+    color: #cc0000; /* Üstüne gelince HCD kırmızısı olsun */
+}
+
+/* Çarpı (Kapatma) Butonu */
+.kapat-ok {
+    position: absolute;
+    top: 10px;
+    right: 25px;
+    font-size: 40px !important;
+}
+
+/* Projeler Altındaki Araba Modelleri */
+.dropdown-container {
+    display: none; /* Başlangıçta modeller gizli */
+    background-color: #222;
+    padding-left: 15px;
+}
+
+.dropdown-container a {
+    font-size: 16px;
+    padding: 10px 25px;
+}
+
+/* === SADE GARAJ LİSTESİ TASARIMI (TEMİZ VE ORTALANMIŞ) === */
+.garaj-listesi {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Her şeyi tam ortaya dizer */
+    width: 100%;
+    box-sizing: border-box; /* Sağa sola taşmayı kesinlikle engeller! */
+    overflow-x: hidden; /* Fazlalıkları tıraşlar */
+    margin-top: 50px;
+}
+
+.garaj-listesi section {
+    text-align: center;
+    padding: 80px 20px;
+    border-bottom: 1px solid #333;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.garaj-listesi h2 {
+    color: #ffffff;
+    font-size: 40px;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+    margin-top: 0;
+}
+
+.garaj-listesi span {
+    color: #cc0000;
+    font-size: 20px;
+    font-style: italic;
+    letter-spacing: 2px;
+}
